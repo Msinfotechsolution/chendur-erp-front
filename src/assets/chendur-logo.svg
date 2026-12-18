@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 92" width="340" height="92" role="img" aria-label="Chendur Foods">
+  <defs>
+    <linearGradient id="cfRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2544B"/>
+      <stop offset="1" stop-color="#D94137"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="14" width="64" height="64" rx="18" fill="url(#cfRed)"/>
+  <path d="M17 49c0 8.6 8.5 15 19 15s19-6.4 19-15H17z" fill="#FFFFFF"/>
+  <path d="M36 43c-1-9 4-16 13-19 1 9-4 16-13 19z" fill="#FFFFFF"/>
+  <path d="M35 43c-.6-5.6-4.2-10-10-12.6-.6 6 3.6 10.8 10 12.6z" fill="#FFE1DF"/>
+  <circle cx="27" cy="56" r="2" fill="#F2544B"/>
+  <circle cx="36" cy="56" r="2" fill="#F2544B"/>
+  <circle cx="45" cy="56" r="2" fill="#F2544B"/>
+  <text x="82" y="47" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="29" font-weight="800" letter-spacing="0.4" fill="#1E293B">CHENDUR</text>
+  <text x="83" y="70" font-family="'DM Sans', 'Segoe UI', Arial, sans-serif" font-size="15" font-weight="800" letter-spacing="5.6" fill="#F2544B">FOODS</text>
+</svg>

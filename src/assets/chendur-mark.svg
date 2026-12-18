@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 72" width="72" height="72" role="img" aria-label="Chendur Foods">
+  <defs>
+    <linearGradient id="cfMark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F2544B"/>
+      <stop offset="1" stop-color="#D94137"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="68" height="68" rx="20" fill="url(#cfMark)"/>
+  <path d="M14 38c0 9.4 9.4 16.5 22 16.5S58 47.4 58 38H14z" fill="#FFFFFF"/>
+  <path d="M36 33c-1.1-10 4.5-17.8 14.4-21.1 1.1 10-4.5 17.8-14.4 21.1z" fill="#FFFFFF"/>
+  <path d="M35 33c-.7-6.2-4.7-11.1-11.1-14-.7 6.7 4 12 11.1 14z" fill="#FFE1DF"/>
+  <circle cx="25" cy="45" r="2.2" fill="#F2544B"/>
+  <circle cx="36" cy="45" r="2.2" fill="#F2544B"/>
+  <circle cx="47" cy="45" r="2.2" fill="#F2544B"/>
+</svg>

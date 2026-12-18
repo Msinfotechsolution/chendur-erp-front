@@ -1,0 +1,673 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: 'DM Sans', 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Typography scale (Lovable-inspired, 1.25 ratio) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+
+  /* Brand palette (retained) */
+  --color-navy-950: #7f1d1d;
+  --color-navy-900: #991b1b;
+  --color-navy-800: #D94137;
+  --color-navy-700: #E04A40;
+  --color-navy-600: #F2544B;
+  --color-gold-600: #D94137;
+  --color-gold-500: #F2544B;
+  --color-gold-400: #c59b27;
+  --color-gold-300: #d69e2e;
+  --color-gold-100: #f7eedb;
+  --color-cream-50: #fdfbf7;
+  --color-cream-100: #FFF1F0;
+  --color-highlight: #faedcd;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    line-height: 1.5;
+    font-size: 1rem;
+    background: #f8fafc;
+    color: #0f172a;
+    overflow-x: hidden;
+    width: 100%;
+  }
+
+  /* Headings: weight 600, tight letter-spacing (-0.025em) */
+  h1, h2, h3, h4, h5, h6,
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+  }
+
+  h1 { font-size: 2.25rem; }
+  h2 { font-size: 1.875rem; }
+  h3 { font-size: 1.5rem; }
+  h4 { font-size: 1.25rem; }
+  h5 { font-size: 1.125rem; }
+  h6 { font-size: 1rem; }
+
+  /* Buttons & navigation: weight 500 */
+  button,
+  [role="button"],
+  nav a,
+  nav button {
+    font-weight: 500;
+    letter-spacing: -0.01em;
+  }
+
+  input,
+  select,
+  textarea {
+    font: inherit;
+    font-weight: 400;
+  }
+
+  /* Numeric/code spans stay monospace-consistent */
+  code, kbd, samp, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+
+/* Solid-colour stat cards */
+.stat-solid {
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12) !important;
+}
+.stat-solid * {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.stat-solid .stat-bubble,
+.stat-solid [class*="w-10 h-10"][class*="rounded"],
+.stat-solid [class*="rounded"][class*="bg-"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+.stat-solid.red { background: #E04A40 !important; }
+.stat-solid.deep { background: #B3261E !important; }
+.stat-solid.gold { background: #C99A2E !important; }
+.stat-solid.maroon { background: #7F1D1D !important; }
+.stat-solid.slate { background: #1F2937 !important; }
+.stat-solid .stat-muted { color: rgba(255, 255, 255, 0.82) !important; }
+
+/* Solid stat cards in Lab (KL) screens */
+.lab-kl-root [class*="min-h-[168px]"] {
+  background: #E04A40 !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 24px rgba(224, 74, 64, 0.22) !important;
+}
+.lab-kl-root [class*="min-h-[168px]"] * {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.18) !important;
+}
+.lab-kl-root [class*="min-h-[168px]"] [class*="w-10"][class*="h-10"],
+.lab-kl-root [class*="min-h-[168px]"] [class*="rounded"][class*="bg-"] {
+  background: rgba(255, 255, 255, 0.18) !important;
+  color: #ffffff !important;
+}
+.lab-kl-root [class*="min-h-[168px]"] [class*="border-t"] {
+  border-top-color: rgba(255, 255, 255, 0.25) !important;
+}
+.lab-kl-root .grid > [class*="min-h-[168px]"]:nth-child(4n + 1) { background: #E04A40 !important; }
+.lab-kl-root .grid > [class*="min-h-[168px]"]:nth-child(4n + 2) { background: #B3261E !important; }
+.lab-kl-root .grid > [class*="min-h-[168px]"]:nth-child(4n + 3) { background: #C99A2E !important; }
+.lab-kl-root .grid > [class*="min-h-[168px]"]:nth-child(4n + 4) { background: #7F1D1D !important; }
+
+/* Lab (KL) screens: keep wide tables inside their card and compact enough to fit */
+.lab-kl-root {
+  min-width: 0;
+  max-width: 100%;
+}
+.lab-kl-root .overflow-x-auto {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #f3b4ae transparent;
+}
+.lab-kl-root .overflow-x-auto::-webkit-scrollbar {
+  height: 6px;
+}
+.lab-kl-root .overflow-x-auto::-webkit-scrollbar-thumb {
+  background: #f3b4ae;
+  border-radius: 999px;
+}
+.lab-kl-root .overflow-x-auto table th,
+.lab-kl-root .overflow-x-auto table td {
+  padding-left: 9px;
+  padding-right: 9px;
+  font-size: 11px;
+}
+.lab-kl-root .overflow-x-auto table th {
+  white-space: normal;
+  line-height: 1.25;
+}
+.lab-kl-root .overflow-x-auto table td {
+  word-break: break-word;
+}
+
+/* Alternating table rows across panel: soft rose shades to match Chendur theme */
+table:not(.no-stripe) tbody > tr:nth-child(odd) {
+  background-color: #fff8f7;
+}
+table:not(.no-stripe) tbody > tr:nth-child(even) {
+  background-color: #ffffff;
+}
+table:not(.no-stripe) tbody > tr:hover {
+  background-color: #fdecea;
+}
+
+/* 3D Flip Card Utilities */
+.perspective-1000 {
+  perspective: 1000px;
+}
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Floating Navbar Left-to-Right Green Gradient (Blends with White Logo Backdrop) */
+.navbar-floating-gradient {
+  background: #ffffff;
+  background: linear-gradient(90deg, #ffffff 0%, #ffffff 45%, #e1f7e9 68%, #0d6939 88%, #02492a 100%);
+}
+
+@media (min-width: 768px) {
+  .navbar-floating-gradient {
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 28%, #f0faf3 46%, #d2f4de 66%, #0d6939 86%, #02492a 100%);
+  }
+}
+
+@media (min-width: 1024px) {
+  .navbar-floating-gradient {
+    background: linear-gradient(90deg, #ffffff 0%, #ffffff 24%, #f0faf3 42%, #d2f4de 62%, #0d6939 82%, #02492a 100%);
+  }
+}
+
+/* ========================================================
+   RICH LANDING PAGE ANIMATIONS & KEYFRAMES
+   ======================================================== */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(10px) rotate(-1deg);
+  }
+}
+
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.75;
+    transform: scale(1.08);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-150%);
+  }
+  100% {
+    transform: translateX(250%);
+  }
+}
+
+@keyframes kenburnsZoom {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes badgeGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(201, 162, 39, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 25px rgba(201, 162, 39, 0.45);
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatReverse 7s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulseGlow 4s ease-in-out infinite;
+}
+
+.animate-kenburns {
+  animation: kenburnsZoom 12s ease-in-out infinite;
+}
+
+.animate-badge-glow {
+  animation: badgeGlow 3s ease-in-out infinite;
+}
+
+/* Scroll Reveal Classes (Zero CPU idle, pure GPU accelerated transforms) */
+.reveal-init {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-init.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-scale-init {
+  opacity: 0;
+  transform: scale(0.93) translateY(24px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-scale-init.is-revealed {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.reveal-fade-init {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity;
+}
+
+.reveal-fade-init.is-revealed {
+  opacity: 1;
+}
+
+/* Stagger Delays */
+.delay-75  { transition-delay: 75ms; }
+.delay-100 { transition-delay: 100ms; }
+.delay-150 { transition-delay: 150ms; }
+.delay-200 { transition-delay: 200ms; }
+.delay-250 { transition-delay: 250ms; }
+.delay-300 { transition-delay: 300ms; }
+.delay-400 { transition-delay: 400ms; }
+.delay-500 { transition-delay: 500ms; }
+.delay-600 { transition-delay: 600ms; }
+
+/* Interactive Hover Micro-Interactions */
+.hover-card-lift {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease;
+}
+.hover-card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 22px 35px -10px rgba(7, 20, 38, 0.12), 0 10px 15px -5px rgba(7, 20, 38, 0.05);
+}
+
+.hover-glow-gold:hover {
+  box-shadow: 0 0 25px rgba(201, 162, 39, 0.25);
+}
+
+.hover-glow-emerald:hover {
+  box-shadow: 0 0 25px rgba(2, 73, 42, 0.25);
+}
+
+/* ============================================================
+   Panel soft UI (reference style) — scoped to #panel-main only.
+   Unlayered rules intentionally win over inline Tailwind
+   utilities so every table/form picks up the same neat look.
+   Structure & content of pages stay untouched.
+   ============================================================ */
+
+/* ---- Tables: Chendur red theme, soft card rows, light rose header ---- */
+#panel-main table {
+  width: 100%;
+  border-radius: 16px;
+  border-collapse: separate;
+  border-spacing: 0;
+}
+#panel-main thead tr {
+  background: transparent;
+}
+#panel-main thead th {
+  background: linear-gradient(180deg, #fdeae8 0%, #fbdad6 100%);
+  color: #9b1c1c;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 12px 16px;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 2px solid #f2544b;
+  white-space: nowrap;
+  text-align: left;
+  vertical-align: middle;
+}
+#panel-main thead th:first-child {
+  border-top-left-radius: 14px;
+}
+#panel-main thead th:last-child {
+  border-top-right-radius: 14px;
+}
+#panel-main tbody tr {
+  background: transparent;
+  transition: background-color 0.15s ease;
+}
+#panel-main tbody tr:nth-child(odd) td {
+  background-color: #fffafa;
+}
+#panel-main tbody tr:nth-child(even) td {
+  background-color: #ffffff;
+}
+#panel-main tbody td {
+  padding: 12px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e293b;
+  border-top: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 1px solid #fbecea;
+  vertical-align: middle;
+  transition: background-color 0.15s ease;
+}
+#panel-main tbody td:first-child {
+  font-weight: 700;
+  color: #0f172a;
+}
+#panel-main tbody tr:last-child td {
+  border-bottom: 0;
+}
+#panel-main tbody tr:last-child td:first-child {
+  border-bottom-left-radius: 14px;
+}
+#panel-main tbody tr:last-child td:last-child {
+  border-bottom-right-radius: 14px;
+}
+#panel-main tbody tr:hover td {
+  background-color: #fdeeed !important;
+}
+#panel-main .overflow-x-auto {
+  border-radius: 16px;
+  scrollbar-width: thin;
+  scrollbar-color: #f3b4ae transparent;
+}
+#panel-main .overflow-x-auto::-webkit-scrollbar {
+  height: 7px;
+}
+#panel-main .overflow-x-auto::-webkit-scrollbar-thumb {
+  background: #f3b4ae;
+  border-radius: 999px;
+}
+#panel-main .overflow-x-auto::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---- Form controls: rounded, soft border, rose focus ---- */
+#panel-main input:not([type='checkbox']):not([type='radio']):not([type='file']):not([type='range']),
+#panel-main select,
+#panel-main textarea {
+  border-radius: 12px;
+  border: 1px solid #e2e8f0;
+  background-color: #ffffff;
+  background-image: linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 1px 2px rgba(15, 23, 42, 0.03);
+  color: #0f172a;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+#panel-main select:not([multiple]) {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  padding-right: 30px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23F2544B' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E"), linear-gradient(180deg, #ffffff 0%, #fbfcfe 100%);
+  background-repeat: no-repeat, no-repeat;
+  background-position: right 9px center, center;
+  background-size: 15px 15px, auto;
+  cursor: pointer;
+}
+#panel-main input:not([type='checkbox']):not([type='radio']):not([type='file']):hover,
+#panel-main select:hover,
+#panel-main textarea:hover {
+  border-color: #f3b4ae;
+  box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.04), 0 2px 6px rgba(242, 84, 75, 0.08);
+}
+#panel-main input:not([type='checkbox']):not([type='radio']):not([type='file']):focus,
+#panel-main select:focus,
+#panel-main textarea:focus {
+  outline: none;
+  border-color: #F2544B;
+  background-color: #ffffff;
+  background-image: none;
+  box-shadow: 0 0 0 4px rgba(242, 84, 75, 0.14), 0 4px 12px rgba(242, 84, 75, 0.10);
+}
+#panel-main input::placeholder,
+#panel-main textarea::placeholder {
+  color: #9aa6b8;
+  opacity: 1;
+}
+#panel-main input[type='date'],
+#panel-main input[type='time'],
+#panel-main input[type='month'] {
+  accent-color: #F2544B;
+}
+#panel-main input[type='date']::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.65;
+  transition: opacity 0.15s ease;
+  accent-color: #F2544B;
+}
+#panel-main input[type='date']::-webkit-calendar-picker-indicator:hover {
+  opacity: 1;
+}
+#panel-main input[type='checkbox'],
+#panel-main input[type='radio'] {
+  accent-color: #F2544B;
+  cursor: pointer;
+}
+#panel-main input:-webkit-autofill,
+#panel-main input:-webkit-autofill:hover,
+#panel-main input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #0f172a;
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  transition: background-color 9999s ease-out 0s;
+}
+#panel-main input:disabled,
+#panel-main select:disabled,
+#panel-main textarea:disabled {
+  background: #f8fafc;
+  border-color: #e5e7eb;
+  box-shadow: none;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+/* Nicer inline add/remove row buttons in forms */
+#panel-main form button:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(242, 84, 75, 0.25);
+}
+
+/* ---- Auth session loader animations ---- */
+@keyframes auth-shimmer {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+.animate-auth-shimmer {
+  animation: auth-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes auth-logo-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.07);
+  }
+}
+.animate-auth-logo {
+  animation: auth-logo-pulse 1.6s ease-in-out infinite;
+}
+
+/* ---------- Universal A4 print / PDF layout ---------- */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  html,
+  body {
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #fff !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  #root,
+  body > div {
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  /* Lab report preview: print only the report sheet */
+  body * {
+    visibility: hidden;
+  }
+
+  #lab-print-area,
+  #lab-print-area * {
+    visibility: visible !important;
+  }
+
+  /* Release modal scroll/overflow so long reports can span many A4 pages */
+  .fixed.inset-0 {
+    position: static !important;
+    display: block !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: transparent !important;
+    backdrop-filter: none !important;
+  }
+
+  .fixed.inset-0 > div {
+    max-width: none !important;
+    width: 100% !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  .fixed.inset-0 .max-h-\[75vh\] {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  #lab-print-area {
+    position: static !important;
+    width: 100% !important;
+    max-width: 190mm !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    background: #fff !important;
+  }
+
+  #lab-print-area table {
+    width: 100% !important;
+    page-break-inside: auto;
+  }
+
+  #lab-print-area tr,
+  #lab-print-area th,
+  #lab-print-area td {
+    page-break-inside: avoid;
+  }
+
+  #lab-print-area thead {
+    display: table-header-group;
+  }
+}
