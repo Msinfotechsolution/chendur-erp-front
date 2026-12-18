@@ -1,0 +1,31 @@
+# Codemagic CI/CD configuration for Chendur Foods desktop app (macOS build)
+# Builds an unsigned .dmg and .zip on a macOS Apple silicon machine.
+# Start a build manually from Codemagic (Start new build) or connect a webhook.
+
+workflows:
+  macos-desktop:
+    name: Chendur Foods macOS
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 22
+      vars:
+        RAYON_NUM_THREADS: "1"
+        # Skip code signing. The .dmg is unsigned (same as the GitHub Actions build).
+        CSC_IDENTITY_AUTO_DISCOVERY: "false"
+    cache:
+      cache_paths:
+        - ~/.npm
+    scripts:
+      - name: Install dependencies
+        script: |
+          npm ci
+      - name: Build frontend
+        script: |
+          npm run build
+      - name: Package macOS app
+        script: |
+          npx electron-builder --mac --publish never
+    artifacts:
+      - release/*.dmg
+      - release/*.zip
