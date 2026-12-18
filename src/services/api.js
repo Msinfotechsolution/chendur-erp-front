@@ -17,9 +17,12 @@ function isLocalHostname(hostname) {
 }
 
 function resolveBaseUrl() {
+  // Packaged desktop app: main process gives the hosted server URL.
+  const desktopBase = trimSlash(typeof window !== 'undefined' && window.chendurDesktop?.apiBase)
+  if (desktopBase && /^https?:\/\//i.test(desktopBase)) return desktopBase
+
   const forced = trimSlash(import.meta.env.VITE_API_BASE_URL)
-  // Ignore any non-local override (for example a production URL).
-  if (forced && /^https?:\/\/(localhost|127\.0\.0\.1|\[::1\])(:\d+)?(\/|$)/i.test(forced)) return forced
+  if (forced && /^https?:\/\//i.test(forced)) return forced
   if (forced && forced.startsWith('/')) return forced
 
   const hostname = typeof window === 'undefined' ? '' : window.location.hostname

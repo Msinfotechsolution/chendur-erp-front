@@ -9,6 +9,8 @@ const BACKEND_DIR = path.join(FRONTEND_DIR, '..', 'backend')
 const DIST_DIR = path.join(FRONTEND_DIR, 'dist')
 const API_PORT = 8001
 const API_URL = `http://127.0.0.1:${API_PORT}`
+// Packaged desktop app talks to the hosted backend. Override with CHENDUR_API_BASE.
+const SERVER_API_BASE = process.env.CHENDUR_API_BASE || 'http://erp.shrieelaxmi.in/api'
 
 let phpProcess = null
 let staticServer = null
@@ -82,6 +84,8 @@ async function waitForApi(timeoutMs = 30000) {
 }
 
 async function ensureBackend() {
+  // Packaged desktop app uses the hosted server, not a local PHP process.
+  if (app.isPackaged) return true
   if (await isApiUp()) return true
 
   const php = findPhp()
@@ -159,8 +163,13 @@ async function createWindow() {
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
+      sandbox: false,
+      preload: path.join(__dirname, 'preload.cjs'),
       // Chromium PDF viewer is a plugin: enable it so PDF previews render in-page.
       plugins: true,
+      additionalArguments: [
+        `--chendur-api-base=${app.isPackaged ? SERVER_API_BASE : ''}`,
+      ],
     },
   })
 
