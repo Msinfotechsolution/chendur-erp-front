@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import api from '../../services/api';
+import { API_BASE } from '../../../services/api';
 import { useToast } from '../../components/common/Toast';
 import { Building2, Receipt, Mail, Send, ShieldCheck, Image as ImageIcon, Save, CheckCircle2 } from 'lucide-react';
 
@@ -13,7 +14,7 @@ export const Settings = () => {
   const [testEmail, setTestEmail] = useState('');
   const [sendingTest, setSendingTest] = useState(false);
 
-  const apiOrigin = ((window.location.hostname === 'localhost' && import.meta.env.DEV ? '/api/kl' : 'http://127.0.0.1:8001/api/kl')).replace(/\/api\/?$/, '');
+  const apiOrigin = API_BASE === '/api' ? 'http://127.0.0.1:8001' : API_BASE.replace(/\/api\/?$/, '');
 
   useEffect(()=>{
     api.get('/settings').then(r=>{
