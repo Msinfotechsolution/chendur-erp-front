@@ -2,7 +2,6 @@ import { cloneElement, isValidElement, useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import AuthLoader from '../components/AuthLoader'
-import Landing from '../pages/Landing'
 
 // Management App Panel Imports
 import AppLayout from '../layouts/AppLayout'
@@ -39,8 +38,6 @@ import Accounts from '../pages/accounts/Accounts'
 import Attendance from '../pages/attendance/Attendance'
 import LabReports from '../pages/lab/LabReports'
 import Projects from '../pages/projects/Projects'
-
-const IS_DESKTOP = typeof navigator !== 'undefined' && /Electron/i.test(navigator.userAgent || '')
 
 function Protected({ children }) {
   const { user, loading } = useAuth()
@@ -179,8 +176,8 @@ export default function AppRoutes() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* Desktop app starts at the panel. Browser gets the simple landing page. */}
-        <Route path="/" element={IS_DESKTOP ? <Navigate to="/panel/login" replace /> : <Landing />} />
+        {/* Desktop app and website both start at the login page. */}
+        <Route path="/" element={<Navigate to="/panel/login" replace />} />
 
         {/* Management App Panel Routes under /panel */}
         <Route
@@ -218,7 +215,7 @@ export default function AppRoutes() {
           {panelChildren}
         </Route>
 
-        <Route path="*" element={<Navigate to={IS_DESKTOP ? '/panel/login' : '/'} replace />} />
+        <Route path="*" element={<Navigate to="/panel/login" replace />} />
       </Routes>
     </BrowserRouter>
   )
