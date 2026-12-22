@@ -12,11 +12,10 @@ dist
 dist-ssr
 *.local
 
-# Env files (keep only the example and the public web-mode URL)
+# Env files (keep only the example; never commit real env files)
 .env
 .env.*
 !.env.example
-!.env.web
 
 # Secrets and certificates (never commit)
 *.pem
